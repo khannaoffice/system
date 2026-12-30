@@ -1,0 +1,96 @@
+{
+  "name": "@khannaoffice/system",
+  "version": "0.3.0",
+  "description": "The KhannaOffice System: specification, schemas, reference packages and conformance suite.",
+  "license": "Apache-2.0",
+  "author": "KhannaOffice",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./core/*": {
+      "types": "./dist/core/src/*.d.ts",
+      "default": "./dist/core/src/*.js"
+    },
+    "./state/*": {
+      "types": "./dist/state/src/*.d.ts",
+      "default": "./dist/state/src/*.js"
+    },
+    "./adapters/mcp": {
+      "types": "./dist/adapters/mcp/src/mcp.d.ts",
+      "default": "./dist/adapters/mcp/src/mcp.js"
+    },
+    "./adapters/git": {
+      "types": "./dist/adapters/git/src/git.d.ts",
+      "default": "./dist/adapters/git/src/git.js"
+    },
+    "./adapters/git/render": {
+      "types": "./dist/adapters/git/src/render.d.ts",
+      "default": "./dist/adapters/git/src/render.js"
+    },
+    "./web/approach": {
+      "types": "./dist/web/src/approach.d.ts",
+      "default": "./dist/web/src/approach.js"
+    },
+    "./web/whereabouts": {
+      "types": "./dist/web/src/whereabouts.d.ts",
+      "default": "./dist/web/src/whereabouts.js"
+    },
+    "./web/whereabouts.css": "./packages/web/whereabouts.css",
+    "./schemas/*": "./schemas/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "packages/web/whereabouts.css",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khannaoffice/system.git"
+  },
+  "homepage": "https://github.com/khannaoffice/system#readme",
+  "bugs": {
+    "url": "https://github.com/khannaoffice/system/issues"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "registry": "node scripts/registry.mjs",
+    "test": "node --test tests/conformance/*.test.mjs packages/core/test/*.test.ts packages/state/test/*.test.ts packages/adapters/mcp/test/*.test.ts packages/adapters/git/test/*.test.ts packages/web/test/*.test.ts",
+    "test:browser": "node --test tests/conformance/browser.test.mjs",
+    "test:protocols": "node --test tests/conformance/parity-protocols.test.mjs",
+    "test:parity": "node --test tests/conformance/parity-ledger.test.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.8",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.1.2"
+  },
+  "keywords": [
+    "khannaoffice",
+    "information-systems",
+    "agents",
+    "mcp",
+    "local-first",
+    "specification",
+    "conformance",
+    "view-transitions",
+    "pointer"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  }
+}
